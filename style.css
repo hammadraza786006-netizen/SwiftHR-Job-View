@@ -1,0 +1,368 @@
+/* =============================================
+   SwiftHR · Job Details Screen (FE-10)
+   Theme: White / Teal / Light Gray
+   ============================================= */
+
+
+/* ---------- 1) Base ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef1f4;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+button {
+  font-family: inherit;
+}
+
+
+/* ---------- 2) Top bar ---------- */
+
+.topbar {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.page-tag {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+
+/* ---------- 3) Layout ---------- */
+
+.wrap {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8ec;
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ---------- 4) Job header ---------- */
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job-head h1 {
+  font-size: 24px;
+  color: #0f766e;
+}
+
+.company {
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.meta {
+  font-size: 13.5px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.job-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- 5) Buttons ---------- */
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0d9488;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #f0fdfa;
+}
+
+.btn-outline.saved {
+  background: #f0fdfa;
+}
+
+.btn-primary.applied {
+  background: #047857;
+}
+
+.btn-accept {
+  background: #047857;
+  color: #ffffff;
+}
+
+.btn-accept:hover:not(:disabled) {
+  background: #065f46;
+}
+
+.btn-reject {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+
+/* ---------- 6) Decision (Accept / Reject) ---------- */
+
+.decision {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.decision-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.decision-info p {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.decision-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- 7) Status badge ---------- */
+
+.badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-accepted {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ---------- 8) Job details text ---------- */
+
+.card h2 {
+  font-size: 19px;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #134e4a;
+  margin: 16px 0 8px;
+}
+
+.card p {
+  margin-bottom: 8px;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card li {
+  margin-bottom: 6px;
+}
+
+
+/* ---------- 9) Modal (Apply form) ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h2 {
+  font-size: 18px;
+  color: #0f766e;
+  margin-bottom: 14px;
+}
+
+.modal-box label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.modal-box input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.modal-box input:focus {
+  outline: 2px solid #14b8a6;
+  border-color: #14b8a6;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.success-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #047857;
+}
+
+#successMsg p {
+  margin-bottom: 12px;
+}
+
+
+/* ---------- 10) Toast message ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: #134e4a;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ---------- 11) Mobile ---------- */
+
+@media (max-width: 640px) {
+
+  .job-head {
+    flex-direction: column;
+  }
+
+  .job-actions .btn {
+    flex: 1;
+  }
+
+  .decision {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

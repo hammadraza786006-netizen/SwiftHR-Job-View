@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftHR · Job Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">SwiftHR</span>
+      <span class="page-tag">Job Details</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Job header + Apply / Save / Share -->
+    <section class="card job-head">
+      <div>
+        <h1>Senior Product Designer</h1>
+        <p class="company">SwiftHR · Berlin, Germany (Remote-friendly)</p>
+        <p class="meta">Full-time · Senior · €72,000 – €88,000 · Posted 28 Jul 2026</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn btn-primary" id="applyBtn" type="button">Apply Now</button>
+        <button class="btn btn-outline" id="saveBtn" type="button">Save</button>
+        <button class="btn btn-outline" id="shareBtn" type="button">Share</button>
+      </div>
+    </section>
+
+    <!-- Accept / Reject + Status -->
+    <section class="card decision">
+      <div class="decision-info">
+        <span class="badge badge-pending" id="statusBadge">Pending</span>
+        <p id="statusNote">Status: Pending — awaiting decision.</p>
+      </div>
+      <div class="decision-actions">
+        <button class="btn btn-accept" id="acceptBtn" type="button">✅ Accept Application</button>
+        <button class="btn btn-reject" id="rejectBtn" type="button">❌ Reject Application</button>
+      </div>
+    </section>
+
+    <!-- Detailed job view -->
+    <section class="card">
+      <h2>Job Details</h2>
+      <p>
+        SwiftHR is rebuilding how hiring teams meet people. As a Senior Product
+        Designer you will own the end-to-end candidate experience — from job
+        discovery to offer — shaping flows used by 2,400+ recruiting teams.
+      </p>
+
+      <h3>Responsibilities</h3>
+      <ul>
+        <li>Lead end-to-end design for the candidate pipeline area.</li>
+        <li>Grow and govern the SwiftHR design system.</li>
+        <li>Prototype and run usability studies with recruiters.</li>
+        <li>Work with engineers on feasibility and hand-off.</li>
+      </ul>
+
+      <h3>Requirements</h3>
+      <ul>
+        <li>6+ years designing B2B SaaS or workflow products.</li>
+        <li>Portfolio with shipped work and measurable outcomes.</li>
+        <li>Knowledge of accessibility (WCAG 2.2 AA).</li>
+        <li>Confidence presenting decisions to executives.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Apply form (modal) -->
+  <div class="modal" id="applyModal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box">
+      <h2>Apply — Senior Product Designer</h2>
+
+      <form id="applyForm">
+        <label>Full Name *
+          <input type="text" id="fullName" required>
+        </label>
+        <label>Email *
+          <input type="email" id="email" required>
+        </label>
+        <label>Phone *
+          <input type="tel" id="phone" required>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+
+      <div id="successMsg" hidden>
+        <p class="success-title">✅ Application Sent!</p>
+        <p>Thank you — the hiring team will contact you soon.</p>
+        <button class="btn btn-primary" id="doneBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
